@@ -1,12 +1,14 @@
-# Business Survival Prediction (Yelp Restaurants)
+# What can Yelp tell us about restaurant longevity?
 
-## What the Yelp analysis found
+I looked at two questions. Which restaurants had the longest stretch of recorded activity? And which ones were marked closed when Yelp collected the data?
 
-The spline model achieved approximately **0.70 test ROC-AUC** for closure status versus **0.69** for logistic regression. The small difference makes the simpler model a useful benchmark. Early check-ins were associated with longer observed activity, with diminishing gains.
+Gradient boosting performed best on the first question, with a test ROC-AUC of **0.836**. Closure status was harder to classify. Adding splines to logistic regression moved the test ROC-AUC from about **0.69 to 0.70**.
 
-The first and last recorded activity dates are proxies. An active restaurant can outlast the observation window, and a quiet period can look like a closure. Full-history reviews are unavailable at opening, so these associations do not establish prospective performance.
+A restaurant can stay open long after its last review. I used the time between recorded visits and reviews as a proxy for longevity. The analysis also uses information that would have been unavailable on opening day, so I wouldn’t use these results to forecast the fate of a new restaurant.
 
-### Independent baseline
+[View the slides](Aknur_presentation.pdf) · [Read the analysis](Final%20project%20analysis.pdf)
+
+### Try a separate Python example
 
 Run `python closure.py yelp_academic_dataset_business.json` with NumPy and scikit-learn on the [Yelp Open Dataset](https://business.yelp.com/data/resources/open-dataset/). This additional logistic model classifies recorded closure status from stars and log review counts, holding out cities. It checks geographic generalization, not future closures. The report metrics above belong to the original analysis. This script was smoke-tested with synthetic records only.
 
@@ -14,7 +16,6 @@ Install dependencies with `python -m pip install -r requirements.txt`.
 
 ## Original study
 
-Predict which restaurants become **long-lived** and explain what drives business lifetime using engineered features, unsupervised structure discovery (PCA + clustering), and nonlinear ML (RF/GBM).  
 
 ---
 
@@ -128,8 +129,6 @@ Findings:
 
 ---
 
-## Summary
-- Very low early popularity is an “at-risk” flag  
-- Competition alone is not a strong nonlinear driver of lifetime, but it matters for closure in interaction with price  
-- Chain status is a structural advantage signal
+## What stood out
 
+The biggest differences in recorded lifetime appeared among restaurants with very few early check-ins. At higher levels, extra check-ins told us less. The relationship between competition and closure also varied by price range. These patterns alone can’t tell us whether attracting more check-ins would keep a restaurant open longer.
