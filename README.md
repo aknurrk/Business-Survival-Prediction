@@ -1,5 +1,19 @@
 # Business Survival Prediction (Yelp Restaurants)
 
+## What the Yelp analysis found
+
+The spline model achieved approximately **0.70 test ROC-AUC** for closure status versus **0.69** for logistic regression. The small difference makes the simpler model a useful benchmark. Early check-ins were associated with longer observed activity, with diminishing gains.
+
+The first and last recorded activity dates are proxies. An active restaurant can outlast the observation window, and a quiet period can look like a closure. Full-history reviews are unavailable at opening, so these associations do not establish prospective performance.
+
+### Independent baseline
+
+Run `python closure.py yelp_academic_dataset_business.json` with NumPy and scikit-learn on the [Yelp Open Dataset](https://business.yelp.com/data/resources/open-dataset/). This additional logistic model classifies recorded closure status from stars and log review counts, holding out cities. It checks geographic generalization, not future closures. The report metrics above belong to the original analysis. This script was smoke-tested with synthetic records only.
+
+Install dependencies with `python -m pip install -r requirements.txt`.
+
+## Original study
+
 Predict which restaurants become **long-lived** and explain what drives business lifetime using engineered features, unsupervised structure discovery (PCA + clustering), and nonlinear ML (RF/GBM).  
 
 ---
@@ -91,7 +105,7 @@ Review count and early check-ins dominate; chain/open status matter; competition
 - **Early popularity PDP:** sharp gains at low–moderate values, then plateau (diminishing returns) 
 - **Competition PDP:** mild curvature, mostly small adjustment effect 
 
-> Plots to include:
+
 <img width="698" height="418" alt="image" src="https://github.com/user-attachments/assets/b3964372-1ba6-48d7-a969-da0239d27101" />
 <img width="717" height="418" alt="image" src="https://github.com/user-attachments/assets/8229096c-617b-4494-b188-ad2bf533f2fa" />
 
