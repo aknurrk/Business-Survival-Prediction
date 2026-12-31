@@ -8,6 +8,10 @@ I grouped restaurants in the top quarter by recorded lifetime and tested how wel
 
 [Slides](Aknur_presentation.pdf) · [Full analysis](Final%20project%20analysis.pdf)
 
+## Why compare three models?
+
+I used logistic regression as an interpretable baseline and tree models to capture nonlinear patterns in early check-ins, local competition and pricing. The test ROC-AUC rose from 0.781 for logistic regression to 0.805 for random forest and 0.836 for gradient boosting. These scores describe the ranking of recorded activity spans.
+
 ## What I found
 
 Restaurants with very few check-ins in the first six months tended to have shorter activity histories. The difference was smaller among restaurants that already had a lot of check-ins.
@@ -66,9 +70,15 @@ I also looked at whether Yelp listed each restaurant as closed. The link between
 
 [closure.py](closure.py) uses ratings and review counts to classify closure status in cities left out of training. I tested the script on sample records only. The figures above come from the original study.
 
-Download the business file from the [Yelp Open Dataset](https://business.yelp.com/data/resources/open-dataset/) and run
+I held out entire cities so the classifier had to generalize to places it had never seen. A logistic regression using star ratings and log review counts gives a simple baseline for that test.
+
+Use Python 3.12 in a fresh environment. Obtain the business JSON Lines file from the [Yelp Open Dataset](https://business.yelp.com/data/resources/open-dataset/). Keep that file outside the Git repository.
 
 ```sh
+git clone https://github.com/aknurrk/Business-Survival-Prediction.git
+cd Business-Survival-Prediction
 python -m pip install -r requirements.txt
-python closure.py yelp_academic_dataset_business.json
+python closure.py /path/to/yelp_academic_dataset_business.json
 ```
+
+Replace the path with your local file. The script prints the number of held-out restaurants and the snapshot ROC-AUC. The original lifetime analysis is documented in the report and slides.
