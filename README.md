@@ -2,7 +2,7 @@
 
 I used Yelp reviews and check-ins to estimate how long restaurants stayed active. I measured the time between the first and last recorded activity. A restaurant could still be open after its last review.
 
-I grouped restaurants in the top quarter by recorded lifetime and tested how well three models identified them. Gradient boosting did best, with a test ROC-AUC of **0.836**.
+I grouped restaurants in the top quarter by recorded lifetime and tested how well three models identified them. Gradient boosting did best, with a test ROC-AUC of 0.836.
 
 ![Test ROC-AUC was 0.781 for logistic regression, 0.805 for random forest and 0.836 for gradient boosting](figure.svg)
 
